@@ -77,8 +77,8 @@ static void __init susfs_abi_layout_check(void)
 	BUILD_BUG_ON(offsetof(struct st_susfs_enabled_features, err) != 8192);
 
 	BUILD_BUG_ON(sizeof(struct st_susfs_kread_iov) != 24);
-	BUILD_BUG_ON(sizeof(struct st_susfs_kread) != 8720);
-	BUILD_BUG_ON(offsetof(struct st_susfs_kread, data) != 4624);
+	BUILD_BUG_ON(sizeof(struct st_susfs_kread) != 10256);
+	BUILD_BUG_ON(offsetof(struct st_susfs_kread, data) != 6160);
 }
 
 int susfs_supercall_init(void)

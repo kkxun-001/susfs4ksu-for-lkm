@@ -177,7 +177,7 @@ struct st_susfs_enabled_features {
 	int err;
 };
 
-#define SUSFS_KREAD_MAX_IOV       192
+#define SUSFS_KREAD_MAX_IOV       256
 #define SUSFS_KREAD_MAX_IOV_LEN   1024
 #define SUSFS_KREAD_MAX_BYTES     4096
 
