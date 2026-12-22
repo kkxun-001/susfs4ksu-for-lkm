@@ -19,6 +19,7 @@
 #include "susfs_avc_spoof.h"
 #include "susfs_kstat.h"
 #include "susfs_open_redirect.h"
+#include "susfs_kread.h"
 #include "susfs_supercall_data.h"
 #include "susfs_supercall_policy.h"
 #include "susfs_uname.h"
@@ -127,6 +128,7 @@ bool susfs_supercall_cmd_handled(unsigned int cmd)
 	case CMD_SUSFS_SHOW_VERSION:
 	case CMD_SUSFS_SHOW_VARIANT:
 	case CMD_SUSFS_SHOW_ENABLED_FEATURES:
+	case CMD_SUSFS_KREAD:
 		return true;
 	default:
 		break;
@@ -178,6 +180,9 @@ void susfs_supercall_dispatch(unsigned int cmd, void __user **arg)
 		break;
 	case CMD_SUSFS_HIDE_SUS_MNTS_FOR_NON_SU_PROCS:
 		susfs_sus_mount_supercall(arg);
+		break;
+	case CMD_SUSFS_KREAD:
+		susfs_kread_supercall(arg);
 		break;
 	default:
 		/* Unreachable: the entry only defers a command cmd_handled()

@@ -41,6 +41,8 @@
 #define CMD_SUSFS_SUS_SU                        0x60000 /* deprecated */
 #define CMD_SUSFS_ENABLE_AVC_LOG_SPOOFING       0x60010
 #define CMD_SUSFS_ADD_SUS_MAP                   0x60020
+/* Private read-only channel in this fork; not advertised in SHOW_ENABLED_FEATURES. */
+#define CMD_SUSFS_KREAD                         0x60030
 
 /* 126 is a USERSPACE-side sentinel the kernel never produces: the ksu_susfs C tool pre-seeds payload.err with it and
  * prints "SUSFS operation not supported, please enable it in kernel" when the field is STILL 126 after the syscall,
@@ -173,6 +175,30 @@ struct st_susfs_variant {
 struct st_susfs_enabled_features {
 	char enabled_features[SUSFS_ENABLED_FEATURES_SIZE];
 	int err;
+};
+
+#define SUSFS_KREAD_MAX_IOV       192
+#define SUSFS_KREAD_MAX_IOV_LEN   1024
+#define SUSFS_KREAD_MAX_BYTES     4096
+
+struct st_susfs_kread_iov {
+	__u64 addr;
+	__u32 len;
+	__u32 bytes;
+	__s32 err;
+	__u32 reserved;
+};
+
+/* Fixed-layout batch request: pid + exact (addr,len) list in, packed bytes out.
+ * A short/failed region sets its own err and bytes=0; data for the remaining
+ * regions stays at the cumulative offset of the original request. */
+struct st_susfs_kread {
+	__s32 pid;
+	__u32 iov_count;
+	__s32 err;
+	__u32 data_len;
+	struct st_susfs_kread_iov iov[SUSFS_KREAD_MAX_IOV];
+	__u8 data[SUSFS_KREAD_MAX_BYTES];
 };
 
 /* Feature registry for the reboot(2) supercall (ABI-visible numbering).  A
