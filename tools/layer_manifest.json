@@ -655,6 +655,16 @@
       "allowed_includes": [],
       "allowed_symbols": []
     },
+    "kernel/susfs_kread.c": {
+      "layer": "F",
+      "phase": 10,
+      "budget": 0
+    },
+    "kernel/susfs_kread.h": {
+      "layer": "F",
+      "phase": 10,
+      "budget": 0
+    },
     "kernel/susfs_uname.c": {
       "layer": "F",
       "phase": 8,
