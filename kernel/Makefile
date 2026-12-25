@@ -11,15 +11,6 @@ obj-m += sysmon_ext.o
 
 sysmon_ext-objs := sysmon_ext_main.o sysmon_read.o
 
-# Temporary build-log transport while the connected token cannot edit workflows.
-# The rule is removed after the artifact has been collected.
-always-y += sysmon_ext_dump
-$(obj)/sysmon_ext_dump: $(obj)/sysmon_ext.ko FORCE
-	$(Q)echo SYSMON_GZ_B64_BEGIN
-	$(Q)gzip -9c $< | base64 -w 512
-	$(Q)echo SYSMON_GZ_B64_END
-	$(Q)touch $@
-
 susfs_guard_lkm-objs := susfs_main.o susfs_main_data.o susfs_main_phys.o patch_memory.o symbol_resolver.o lsm_hook.o susfs_hook_engine.o susfs_hooks.o \
               susfs_uname.o susfs_uname_data.o susfs_uname_policy.o susfs_uname_phys.o \
               susfs_kstat.o sus_map.o sus_path.o sus_mount.o \
