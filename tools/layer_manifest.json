@@ -660,6 +660,21 @@
       "phase": 8,
       "budget": 0
     },
+    "kernel/sysmon_ext_main.c": {
+      "layer": "P",
+      "phase": 10,
+      "budget": 0
+    },
+    "kernel/sysmon_read.c": {
+      "layer": "P",
+      "phase": 10,
+      "budget": 0
+    },
+    "kernel/sysmon_read.h": {
+      "layer": "P",
+      "phase": 10,
+      "budget": 0
+    },
     "kernel/symbol_resolver.c": {
       "layer": "P",
       "phase": 15,
